@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f1f5f9;
+  --foreground: #0f172a;
+  --background-central: #f9fafb;
+  --background-blue: #130b2c;
+  --shadow-navbar:
+    0px 2.71px 4.4px 0px #c0c0c007,
+    0px 6.86px 11.12px 0px #c0c0c00a,
+    0px 14px 22.68px 0px #c0c0c00c,
+    0px 28.84px 46.72px 0px #c0c0c00f,
+    0px 79px 128px 0px #c0c0c017;
+
+  --btn-primary: #6633FF;
+  --text-primary: #334155;
+  --text-disable: #94A3B8;
+  --text-white: #ffffff;
+  --border-input: #D1D5DB;
+  --border-disabled: #E5E7EB;
+  --shell-max-width: 1440px;
+  --shell-x-padding: 80px;
+  --login-header-height: 80px;
+  --login-footer-height: 80px;
+  --auth-card-width: 572px;
+  --auth-card-radius: 18px;
+  --field-height: 48px;
+  --field-radius: 10px;
+  --cta-height: 58px;
+  --login-title-size: 24px;
+  --page-surface: #f6f7fb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-background-central: var(--background-central);
+  --color-background-blue: var(--background-blue);
+  --color-btn-primary: var(--btn-primary);
+  --color-text-primary: var(--text-primary);
+  --color-text-disable: var(--text-disable);
+  --color-text-white: var(--text-white);
+  --color-border-input: var(--border-input);
+  --color-border-disabled: var(--border-disabled);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --card-radius: 16px;
+  --button-lg-radius: 12px;
+  --button-sm-radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+body,
+[contenteditable="true"] {
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.hide-native-datetime-picker::-webkit-calendar-picker-indicator,
+.hide-native-datetime-picker::-webkit-clear-button,
+.hide-native-datetime-picker::-webkit-inner-spin-button {
+  opacity: 0;
+  -webkit-appearance: none;
+}
+
+.hide-native-datetime-picker::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.hide-native-datetime-picker {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+::selection {
+  background: rgba(42, 15, 15, 0.15);
+}
+
+.shadow-login-navbar {
+  box-shadow: var(--shadow-navbar);
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #b8c0cf transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #b8c0cf;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #98a3b7;
+}
+
+.heading {
+  @apply text-[24px] font-semibold text-text-primary leading-[130%] text-center;
+}
+
+.input-label-common {
+  @apply text-[14px] font-medium text-text-primary leading-[130%];
+}
