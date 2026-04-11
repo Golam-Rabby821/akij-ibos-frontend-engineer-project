@@ -13,9 +13,11 @@
     0px 79px 128px 0px #c0c0c017;
 
   --btn-primary: #6633FF;
+  --text-active: #6633FF;
   --text-primary: #334155;
   --text-disable: #94A3B8;
   --text-white: #ffffff;
+  --border-primary: #6633FF;
   --border-input: #D1D5DB;
   --border-disabled: #E5E7EB;
   --shell-max-width: 1440px;
@@ -37,9 +39,11 @@
   --color-background-central: var(--background-central);
   --color-background-blue: var(--background-blue);
   --color-btn-primary: var(--btn-primary);
+  --color-text-active: var(--text-active);
   --color-text-primary: var(--text-primary);
   --color-text-disable: var(--text-disable);
   --color-text-white: var(--text-white);
+  --color-border-primary: var(--border-primary);
   --color-border-input: var(--border-input);
   --color-border-disabled: var(--border-disabled);
   --font-sans: var(--font-inter);
@@ -65,7 +69,6 @@ body,
 }
 
 a {
-  color: inherit;
   text-decoration: none;
 }
 

@@ -53,7 +53,7 @@ export function CandidateLoginScreen() {
   });
 
   return (
-    <AuthShell>
+    <AuthShell showFooterIcons>
       <AuthCard title="Sign In">
             {hydrated ? (
               <form
@@ -114,7 +114,7 @@ export function CandidateLoginScreen() {
 
                 <Button
                   type="submit"
-                  className="h-[58px] w-full rounded-[12px] text-[16px] font-semibold leading-[150%]"
+                  className="w-full text-white"
                   disabled={mutation.isPending}
                 >
                   {mutation.isPending ? "Submitting..." : "Submit"}
@@ -152,7 +152,7 @@ export function CandidateLoginScreen() {
                 <Button
                   type="button"
                   disabled
-                  className="h-[58px] w-full rounded-[12px] text-[16px] font-semibold leading-[150%] opacity-70"
+                  className="w-full text-white opacity-70"
                 >
                   Submit
                 </Button>

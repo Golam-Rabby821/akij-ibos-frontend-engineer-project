@@ -88,14 +88,14 @@ export function ForgotPasswordDialog({
             type="button"
             variant="neutral"
             onClick={onClose}
-            className="h-[40px] rounded-[10px] border border-[#dfe4ee] bg-white px-5 text-[14px] font-semibold text-[#41506a] hover:bg-[#f7f8fc]"
+            className="text-[14px] leading-[140%]"
           >
             Close
           </Button>
           <Button
             type="submit"
             disabled={mutation.isPending}
-            className="h-[40px] rounded-[10px] bg-[linear-gradient(90deg,#5f34f4_0%,#6e35f9_100%)] px-5 text-[14px] font-semibold text-white hover:opacity-95"
+            className="text-[14px] leading-[140%] text-white"
           >
             {mutation.isPending ? "Sending..." : "Request Reset"}
           </Button>

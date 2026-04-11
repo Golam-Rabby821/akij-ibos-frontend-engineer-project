@@ -4,26 +4,36 @@ import { cn } from "@/lib/utils";
 
 const variants = {
   primary:
-    "border border-transparent bg-[linear-gradient(90deg,#5f34f4_0%,#6e35f9_100%)] text-white hover:opacity-95",
+    "border border-transparent bg-btn-primary px-8 py-3 text-[16px] leading-[150%] text-white",
   outline:
-    "border border-[#7252f7] bg-white text-[#6c46f8] hover:bg-[#f8f5ff]",
+    "border border-border-primary bg-white px-6 py-2.5 text-[14px] leading-[140%] text-text-active",
   neutral:
-    "border border-[#dfe4ee] bg-white text-[#41506a] hover:bg-[#f7f8fc]",
+    "border border-border-disabled bg-white px-8 py-3 text-[16px] leading-[150%] text-text-primary",
 };
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: keyof typeof variants;
 };
 
+export function buttonVariants({
+  variant = "primary",
+  className,
+}: {
+  variant?: keyof typeof variants;
+  className?: string;
+} = {}) {
+  return cn(
+    "inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-[12px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+    variants[variant],
+    className,
+  );
+}
+
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", ...props }, ref) => (
     <button
       ref={ref}
-      className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[12px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60",
-        variants[variant],
-        className,
-      )}
+      className={buttonVariants({ variant, className })}
       {...props}
     />
   ),

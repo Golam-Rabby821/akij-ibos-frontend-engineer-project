@@ -114,7 +114,7 @@ export function EmployerLoginScreen() {
 
                 <Button
                   type="submit"
-                  className="h-[46px] w-full rounded-[12px] text-[16px] font-semibold leading-[150%]"
+                  className="w-full text-white"
                   disabled={mutation.isPending}
                 >
                   {mutation.isPending ? "Signing In..." : "Sign In"}
@@ -151,7 +151,7 @@ export function EmployerLoginScreen() {
                 <Button
                   type="button"
                   disabled
-                  className="h-[46px] w-full rounded-[12px] text-[16px] font-semibold leading-[150%] opacity-70"
+                  className="w-full text-white opacity-70"
                 >
                   Sign In
                 </Button>
