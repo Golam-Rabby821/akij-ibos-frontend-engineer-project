@@ -52,7 +52,7 @@ export const basicInfoSchema = z
     questionType: z.string().min(3),
     startTime: z.string().min(1, "Start time is required."),
     endTime: z.string().min(1, "End time is required."),
-    durationMinutes: z.coerce.number().min(10).max(240),
+    durationMinutes: z.coerce.number().min(1),
     negativeMarking: z.boolean(),
   })
   .superRefine((value, ctx) => {

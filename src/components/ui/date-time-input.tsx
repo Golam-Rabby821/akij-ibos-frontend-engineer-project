@@ -194,7 +194,7 @@ export function DateTimeInput({
         onClick={openPicker}
         disabled={disabled}
         className={cn(
-          "flex h-[36px] w-full cursor-pointer items-center rounded-[9px] border border-[#dfe4ee] bg-white px-3 pr-10 text-left text-[14px] text-[#1f2940] outline-none transition-colors disabled:cursor-not-allowed disabled:border-[var(--border-disabled)] disabled:bg-[#f8fafc] disabled:text-[#94a3b8]",
+          "flex h-[36px] w-full cursor-pointer items-center rounded-[9px] border border-[#dfe4ee] bg-white px-4 pr-11 text-left text-[14px] text-[#1f2940] outline-none transition-colors disabled:cursor-not-allowed disabled:border-[var(--border-disabled)] disabled:bg-[#f8fafc] disabled:text-[#94a3b8]",
           open && "border-[#6a44f8]",
         )}
       >
@@ -207,11 +207,11 @@ export function DateTimeInput({
         type="button"
         onClick={openPicker}
         disabled={disabled}
-        className="absolute right-3 top-1/2 flex h-4 w-4 -translate-y-1/2 cursor-pointer items-center justify-center disabled:cursor-not-allowed"
+        className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center disabled:cursor-not-allowed"
         tabIndex={-1}
         aria-hidden="true"
       >
-        <ClockIcon className="h-6 w-6" />
+        <ClockIcon />
       </button>
 
       {open ? (

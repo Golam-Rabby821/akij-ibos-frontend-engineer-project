@@ -99,6 +99,10 @@ Employer
 Candidate
 - Email: `sarah@candidate.com`
 - Password: `demo123`
+- Email: `rahat@candidate.com`
+- Password: `demo123`
+- Email: `mehedi@candidate.com`
+- Password: `demo123`
 
 ## Main Routes
 

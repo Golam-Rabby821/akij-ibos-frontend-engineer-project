@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Check, ChevronDown } from "lucide-react";
+import {  ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type SelectOption = {
@@ -17,8 +17,10 @@ type SelectProps = {
   placeholder?: string;
   className?: string;
   contentClassName?: string;
+  triggerContentClassName?: string;
   disabled?: boolean;
   name?: string;
+  indicatorDirection?: "down" | "up";
 };
 
 export function Select({
@@ -29,8 +31,10 @@ export function Select({
   placeholder,
   className,
   contentClassName,
+  triggerContentClassName,
   disabled = false,
   name,
+  indicatorDirection = "down",
 }: SelectProps) {
   const generatedId = useId();
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -78,6 +82,8 @@ export function Select({
     setOpen(false);
   };
 
+  const IndicatorIcon = indicatorDirection === "up" ? ChevronUp : ChevronDown;
+
   return (
     <div ref={rootRef} className="relative">
       {name ? <input type="hidden" name={name} value={selectedValue} /> : null}
@@ -89,17 +95,27 @@ export function Select({
         disabled={disabled}
         onClick={() => setOpen((current) => !current)}
         className={cn(
-          "flex h-11 w-full cursor-pointer items-center justify-between rounded-[10px] border border-[var(--border-input)] bg-white px-3 text-left text-sm text-[#1f2940] outline-none transition-colors disabled:cursor-not-allowed disabled:border-[var(--border-disabled)] disabled:bg-[#f8fafc] disabled:text-[#94a3b8]",
+          "flex w-full cursor-pointer items-center rounded-[10px] border border-[var(--border-input)] bg-white px-4 text-left text-sm text-[#1f2940] outline-none transition-colors disabled:cursor-not-allowed disabled:border-[var(--border-disabled)] disabled:bg-[#f8fafc] disabled:text-[#94a3b8]",
           open ? "border-[#6a44f8]" : "",
           className,
         )}
       >
-        <span className={cn(selectedOption ? "text-[#1f2940]" : "text-[#9aa8bf]")}>
-          {selectedOption?.label ?? placeholder ?? "Select"}
-        </span>
-        <ChevronDown
-          className={cn("h-4 w-4 text-[#67748e] transition-transform", open && "rotate-180")}
-        />
+        <div
+          className={cn(
+            "flex w-full items-center justify-between",
+            triggerContentClassName,
+          )}
+        >
+          <span className={cn(selectedOption ? "text-[#1f2940]" : "text-[#9aa8bf]")}>
+            {selectedOption?.label ?? placeholder ?? "Select"}
+          </span>
+          <IndicatorIcon
+            className={cn(
+              "h-4 w-4 shrink-0 text-[#67748e] transition-transform",
+              open && "rotate-180",
+            )}
+          />
+        </div>
       </button>
 
       {open ? (
@@ -127,7 +143,7 @@ export function Select({
                 )}
               >
                 <span>{option.label}</span>
-                {isSelected ? <Check className="h-4 w-4" /> : null}
+                
               </button>
             );
           })}

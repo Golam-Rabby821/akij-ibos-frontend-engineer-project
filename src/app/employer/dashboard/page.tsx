@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   CircleAlert,
@@ -15,8 +14,10 @@ import { EmployerExamCardItem } from "@/components/employer/exam-card";
 import { EmployerShell } from "@/components/employer/employer-shell";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { EmptyStateIcon, SearchIcon } from "@/components/ui/figma-icon";
-import { Input } from "@/components/ui/input";
+import { EmptyStateIcon } from "@/components/ui/figma-icon";
+import { SearchBar } from "@/components/ui/search-bar";
+import { Select } from "@/components/ui/select";
+import type { SelectOption } from "@/components/ui/select";
 import { useHydrated } from "@/hooks/use-hydrated";
 import {
   useEmployerCandidateSubmissionQuery,
@@ -32,6 +33,11 @@ function EmptyStateArt() {
   return <EmptyStateIcon className="h-[112px] w-[144px]" />;
 }
 
+const pageSizeOptions: SelectOption[] = [4, 8, 12].map((value) => ({
+  label: String(value),
+  value: String(value),
+}));
+
 export default function EmployerDashboardPage() {
   const router = useRouter();
   const hydrated = useHydrated();
@@ -39,10 +45,13 @@ export default function EmployerDashboardPage() {
   const clearEmployer = useSessionStore((state) => state.setEmployerSession);
   const query = useEmployerExamsQuery(hydrated && Boolean(employer));
   const deleteMutation = useDeleteExamMutation();
-  const [search, setSearch] = useState("");
+  const [searchInput, setSearchInput] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
   const [selectedExamId, setSelectedExamId] = useState<string | null>(null);
   const [selectedCandidateEmail, setSelectedCandidateEmail] = useState<string | null>(null);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(8);
   const candidatesQuery = useEmployerExamCandidatesQuery(selectedExamId ?? undefined);
   const candidateSubmissionQuery = useEmployerCandidateSubmissionQuery(
     selectedExamId ?? undefined,
@@ -58,10 +67,17 @@ export default function EmployerDashboardPage() {
   const filteredExams = useMemo(
     () =>
       (query.data ?? []).filter((exam) =>
-        exam.title.toLowerCase().includes(search.trim().toLowerCase()),
+        exam.title.toLowerCase().includes(appliedSearch.trim().toLowerCase()),
       ),
-    [query.data, search],
+    [appliedSearch, query.data],
   );
+
+  const totalPages = Math.max(1, Math.ceil(filteredExams.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const paginatedExams = useMemo(() => {
+    const startIndex = (currentPage - 1) * pageSize;
+    return filteredExams.slice(startIndex, startIndex + pageSize);
+  }, [currentPage, filteredExams, pageSize]);
 
   const handleDeleteExam = async (examId: string) => {
     const shouldDelete =
@@ -106,24 +122,21 @@ export default function EmployerDashboardPage() {
         <div className="flex flex-wrap items-center justify-between gap-5">
           <h1 className="text-[20px] font-semibold text-[#384862]">Online Tests</h1>
 
-          <div className="flex w-full max-w-[732px] items-center gap-4">
-            <div className="relative flex-1">
-              <Input
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search by exam title"
-                className="h-[44px] rounded-[10px] border-[#9e8dff] bg-white pr-12 text-[14px] placeholder:text-[#c1c7d7] focus:border-[#6d43f7]"
+            <div className="flex w-full max-w-[795px] items-center gap-4">
+              <SearchBar
+                value={searchInput}
+                onChange={(event) => {
+                  setSearchInput(event.target.value);
+                }}
+                onSearch={() => {
+                  setAppliedSearch(searchInput);
+                  setPage(1);
+                }}
+                wrapperClassName="flex-1"
               />
-              <button
-                type="button"
-                className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#f6f1ff] text-[#7a54fb]"
-              >
-                <SearchIcon className="h-6 w-6" />
-              </button>
-            </div>
 
-            <Link href="/employer/tests/new">
-              <Button className="h-[52px] min-w-[162px] rounded-[12px] bg-[linear-gradient(90deg,#5f34f4_0%,#6d35f9_100%)] px-6 text-[14px] font-semibold text-white hover:opacity-95">
+              <Link href="/employer/tests/new">
+                <Button className="h-[52px] min-w-[162px] rounded-[12px] bg-[linear-gradient(90deg,#5f34f4_0%,#6d35f9_100%)] px-6 text-[14px] font-semibold text-white hover:opacity-95">
                 Create Online Test
               </Button>
             </Link>
@@ -158,7 +171,7 @@ export default function EmployerDashboardPage() {
         ) : (
           <>
             <div className="grid gap-[14px] xl:grid-cols-2">
-              {filteredExams.map((exam) => (
+              {paginatedExams.map((exam) => (
                 <EmployerExamCardItem
                   key={exam.id}
                   exam={exam}
@@ -172,14 +185,18 @@ export default function EmployerDashboardPage() {
                 <div className="flex items-center gap-8">
                   <button
                     type="button"
-                    className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[8px] border border-[#edf0f6] bg-white text-[#b2bbcc]"
+                    onClick={() => setPage((value) => Math.max(1, value - 1))}
+                    disabled={currentPage === 1}
+                    className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[8px] border border-[#edf0f6] bg-white text-[#b2bbcc] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
-                  <span className="font-medium text-[#2f3d56]">1</span>
+                  <span className="font-medium text-[#2f3d56]">{currentPage}</span>
                   <button
                     type="button"
-                    className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[8px] border border-[#edf0f6] bg-white text-[#5a667f]"
+                    onClick={() => setPage((value) => Math.min(totalPages, value + 1))}
+                    disabled={currentPage === totalPages}
+                    className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[8px] border border-[#edf0f6] bg-white text-[#5a667f] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -187,14 +204,23 @@ export default function EmployerDashboardPage() {
               </div>
 
               <div className="flex items-center gap-4">
-                <span className="text-[13px] text-[#5f6c85]">Online Test Per Page</span>
-                <button
-                  type="button"
-                  className="flex h-[24px] min-w-[42px] cursor-pointer items-center justify-center gap-1 rounded-[7px] border border-[#edf0f6] bg-white px-2 text-[13px] font-medium text-[#2f3d56]"
-                >
-                  <span>8</span>
-                  <ChevronDown className="h-3.5 w-3.5" />
-                </button>
+                <span className="text-[16px] font-medium leading-[150%] text-[#5f6c85]">
+                  Online Test Per Page
+                </span>
+                <div className="w-[54px]">
+                  <Select
+                    value={String(pageSize)}
+                    onValueChange={(value) => {
+                      setPageSize(Number(value));
+                      setPage(1);
+                    }}
+                    options={pageSizeOptions}
+                    indicatorDirection="up"
+                    className="h-[32px] rounded-[8px] border border-[#e8ebf3] px-3 text-[12px] font-medium leading-[150%] text-[#1f2940]"
+                    triggerContentClassName="justify-center gap-2"
+                    contentClassName="min-w-[54px]"
+                  />
+                </div>
               </div>
             </div>
           </>
@@ -223,7 +249,7 @@ export default function EmployerDashboardPage() {
               </button>
             </div>
 
-            <div className="mt-5 max-h-[420px] space-y-3 overflow-y-auto pr-1">
+            <div className="thin-scrollbar mt-5 max-h-[420px] space-y-3 overflow-y-auto pr-2">
               {candidatesQuery.isLoading ? (
                 <Card className="rounded-[14px] border border-[#eef1f6] px-4 py-8 text-center text-sm text-[#7e8ca5] shadow-none">
                   Loading candidates...
@@ -240,35 +266,39 @@ export default function EmployerDashboardPage() {
                 candidatesQuery.data?.map((candidate) => (
                   <Card
                     key={candidate.email}
-                    className="rounded-[14px] border border-[#eef1f6] px-4 py-4 shadow-none"
+                    className="rounded-[14px] border border-[#eef1f6] px-5 py-5 shadow-none"
                   >
-                    <div className="flex items-center justify-between gap-4">
-                      <div>
-                        <p className="text-[15px] font-semibold text-[#384862]">
+                    <div className="flex items-start justify-between gap-6">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[16px] font-semibold leading-[140%] text-[#384862]">
                           {candidate.name}
                         </p>
-                        <p className="mt-1 text-[13px] text-[#7e8ca5]">{candidate.email}</p>
+                        <p className="mt-2 text-[14px] leading-[150%] text-[#7e8ca5]">
+                          {candidate.email}
+                        </p>
                       </div>
-                      <div className="text-right">
+                      <div className="flex min-w-[164px] flex-col items-end gap-2 text-right">
                         <p
-                          className={`text-[13px] font-semibold ${
-                            candidate.submitted ? "text-[#16a34a]" : "text-[#7e8ca5]"
+                          className={`inline-flex rounded-full px-3 py-1 text-[12px] font-semibold leading-[140%] ${
+                            candidate.submitted
+                              ? "bg-[#ecfdf3] text-[#16a34a]"
+                              : "bg-[#f5f7fb] text-[#7e8ca5]"
                           }`}
                         >
                           {candidate.submitted ? "Submitted" : "Pending"}
                         </p>
                         {candidate.submittedAt ? (
-                          <p className="mt-1 text-[12px] text-[#7e8ca5]">
+                          <p className="text-[12px] leading-[150%] text-[#7e8ca5]">
                             {formatDateTime(candidate.submittedAt)}
                           </p>
                         ) : null}
                         {candidate.submitted ? (
-                          <div className="mt-2 space-y-2">
-                            <p className="text-[12px] font-medium text-[#44526a]">
+                          <div className="flex flex-col items-end gap-2">
+                            <p className="text-[13px] font-semibold leading-[150%] text-[#44526a]">
                               Score: {candidate.autoScore ?? 0}/{candidate.autoScoreTotal ?? 0}
                             </p>
                             {candidate.pendingManualReview ? (
-                              <p className="text-[11px] text-[#8b6c1a]">
+                              <p className="text-[11px] leading-[150%] text-[#8b6c1a]">
                                 {candidate.pendingManualReview} text answer
                                 {candidate.pendingManualReview > 1 ? "s" : ""} pending
                               </p>
@@ -276,7 +306,7 @@ export default function EmployerDashboardPage() {
                             <button
                               type="button"
                               onClick={() => setSelectedCandidateEmail(candidate.email)}
-                              className="cursor-pointer text-[12px] font-semibold text-[#6c46f8]"
+                              className="inline-flex cursor-pointer items-center justify-center rounded-[10px] border border-[#7252f7] px-4 py-2 text-[13px] font-semibold leading-[140%] text-[#6c46f8] transition hover:bg-[#f8f5ff]"
                             >
                               View Answers
                             </button>
@@ -311,7 +341,7 @@ export default function EmployerDashboardPage() {
               </button>
             </div>
 
-            <div className="mt-5 flex-1 space-y-3 overflow-y-auto pr-1">
+            <div className="thin-scrollbar mt-5 flex-1 space-y-3 overflow-y-auto pr-2">
               {deleteMutation.error ? (
                 <Card className="rounded-[14px] border border-[#ffd7db] bg-[#fff2f4] px-4 py-4 text-sm text-[#cf3551] shadow-none">
                   {deleteMutation.error.message}
@@ -373,7 +403,7 @@ export default function EmployerDashboardPage() {
               </button>
             </div>
 
-            <div className="mt-5 flex-1 overflow-y-auto pr-1">
+            <div className="thin-scrollbar mt-5 flex-1 overflow-y-auto pr-2">
               {candidateSubmissionQuery.isLoading ? (
                 <Card className="rounded-[14px] border border-[#eef1f6] px-4 py-8 text-center text-sm text-[#7e8ca5] shadow-none">
                   Loading candidate submission...
@@ -521,4 +551,3 @@ export default function EmployerDashboardPage() {
     </EmployerShell>
   );
 }
-

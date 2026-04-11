@@ -101,14 +101,25 @@ function RichTextFrame({
   onChange,
   placeholder,
   minHeight = 92,
+  showUnderline = true,
+  compact = false,
 }: {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
   minHeight?: number;
+  showUnderline?: boolean;
+  compact?: boolean;
 }) {
   return (
-    <RichTextEditor value={value} onChange={onChange} placeholder={placeholder} minHeight={minHeight} />
+    <RichTextEditor
+      value={value}
+      onChange={onChange}
+      placeholder={placeholder}
+      minHeight={minHeight}
+      showUnderline={showUnderline}
+      compact={compact}
+    />
   );
 }
 
@@ -122,7 +133,7 @@ function CorrectAnswerControl({
   onChange: (checked: boolean) => void;
 }) {
   return (
-    <label className="inline-flex cursor-pointer items-center gap-2">
+      <label className="inline-flex cursor-pointer items-center gap-3.5">
       <input
         type={type}
         checked={checked}
@@ -130,19 +141,19 @@ function CorrectAnswerControl({
         className="peer sr-only"
       />
       <span
-        className={`flex h-[18px] w-[18px] items-center justify-center border border-[#9dabc1] bg-white transition ${
-          type === "radio" ? "rounded-full" : "rounded-[4px]"
-        } ${checked ? "border-[#2c95c9]" : ""}`}
-      >
+          className={`flex h-[18px] w-[18px] items-center justify-center border border-[#a5b0c2] bg-white transition ${
+            type === "radio" ? "rounded-full" : "rounded-[4px]"
+          } ${checked ? "border-[#3f8dc6]" : ""}`}
+        >
         {checked ? (
           type === "radio" ? (
-            <span className="h-2.5 w-2.5 rounded-full bg-[#2c95c9]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#3f8dc6]" />
           ) : (
-            <Check className="h-3.5 w-3.5 text-[#2c95c9]" />
+            <Check className="h-3.5 w-3.5 text-[#3f8dc6]" />
           )
         ) : null}
       </span>
-      <span>Set as correct answer</span>
+      <span className="text-[14px] leading-[140%] text-[#44526a]">Set as correct answer</span>
     </label>
   );
 }
@@ -517,7 +528,7 @@ function BasicInfoSection({
             />
           </FieldBlock>
           <FieldBlock label="Duration" error={form.formState.errors.durationMinutes?.message}>
-            <Input type="number" min={10} className="h-[36px] rounded-[9px] border-[#dfe4ee] bg-white text-[14px] focus:border-[#6a44f8]" placeholder="Duration Time" {...form.register("durationMinutes")} />
+            <Input type="number" min={1} className="h-[36px] rounded-[9px] border-[#dfe4ee] bg-white text-[14px] focus:border-[#6a44f8]" placeholder="Duration Time" {...form.register("durationMinutes")} />
           </FieldBlock>
         </div>
 
@@ -679,19 +690,19 @@ function QuestionModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1f1f1f]/45 p-3 sm:p-4">
-      <Card className="flex max-h-[min(92vh,980px)] w-full max-w-[688px] flex-col overflow-hidden rounded-[18px] border border-[#e6e9f2] p-4 shadow-none">
-        <div className="shrink-0 border-b border-[#eef1f5] pb-4">
-          <div className="flex items-start justify-between gap-4 max-sm:flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1f1f1f]/45 p-5">
+      <Card className="flex max-h-[96vh] w-full max-w-[1260px] flex-col overflow-hidden rounded-[18px] border border-[#e6e9f2] px-9 py-7 shadow-none">
+        <div className="shrink-0 border-b border-[#eef1f5] pb-5">
+          <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full border border-[#c7d0de] text-[11px] font-semibold text-[#697289]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#c7d0de] text-[14px] font-medium text-[#697289]">
                 1
               </span>
               <p className="text-[16px] font-semibold text-[#2d3752]">Question 1</p>
             </div>
-            <div className="flex items-center gap-3 max-sm:w-full max-sm:justify-end">
-              <div className="flex items-center gap-2 text-[13px] text-[#36445e]">
-                <span>Score:</span>
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 text-[14px] text-[#36445e]">
+                <span className="font-semibold">Score:</span>
                 <Input
                   type="number"
                   min={1}
@@ -699,7 +710,7 @@ function QuestionModal({
                   onChange={(event) =>
                     onChange((current) => ({ ...current, marks: Number(event.target.value) || 1 }))
                   }
-                  className="h-[24px] w-[52px] rounded-[7px] border-[#dfe4ee] px-1 text-center text-[13px]"
+                  className="h-[40px] w-[60px]! rounded-[10px] border-[#dfe4ee] text-center text-[14px]"
                 />
               </div>
               <Select
@@ -717,7 +728,7 @@ function QuestionModal({
                   }))
                 }
                 options={modalQuestionTypeOptions}
-                className="h-[28px] w-[112px] rounded-[8px] border-[#dfe4ee] px-2 text-[13px]"
+                className="h-[40px] w-[126px] rounded-[10px] border-[#dfe4ee] px-3 text-[14px]"
                 contentClassName="min-w-[148px]"
               />
               <button
@@ -725,29 +736,31 @@ function QuestionModal({
                 onClick={onClose}
                 className="cursor-pointer text-[#6c778b] transition hover:text-[#ef4444]"
               >
-                <Trash2 className="h-4 w-4" />
+                <Trash2 className="h-6 w-6" />
               </button>
             </div>
           </div>
         </div>
 
-        <div className="mt-4 flex-1 overflow-y-auto pr-1">
-          <div className="space-y-4">
-            <RichTextFrame
-              value={editor.title}
-              onChange={(value) => onChange((current) => ({ ...current, title: value }))}
-              placeholder=""
-              minHeight={88}
-            />
+        <div className="thin-scrollbar mt-6 flex-1 overflow-y-auto pr-1">
+          <div className="space-y-6">
+              <RichTextFrame
+                value={editor.title}
+                onChange={(value) => onChange((current) => ({ ...current, title: value }))}
+                placeholder=""
+                minHeight={132}
+                showUnderline={false}
+                compact
+              />
 
             {editor.type === "text" ? (
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <div className="flex items-center justify-between px-2 text-[13px] text-[#5f6b84]">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full border border-[#c7d0de] text-[11px] font-semibold">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#c7d0de] text-[12px] font-medium">
                     A
                   </span>
                   <button type="button" className="cursor-pointer text-[#6c778b]">
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-6 w-6" />
                   </button>
                 </div>
                 <RichTextFrame
@@ -756,16 +769,18 @@ function QuestionModal({
                     onChange((current) => ({ ...current, answerGuide: value }))
                   }
                   placeholder=""
-                  minHeight={88}
+                  minHeight={132}
+                  showUnderline={false}
+                  compact
                 />
               </div>
             ) : (
               <>
                 {editor.options.map((option, index) => (
-                  <div key={option.id} className="space-y-3">
+                  <div key={option.id} className="space-y-4">
                     <div className="flex items-center justify-between gap-3 px-2 text-[13px] text-[#5f6b84]">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full border border-[#c7d0de] text-[11px] font-semibold">
+                      <div className="flex min-w-0 items-center gap-4">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#c7d0de] text-[12px] font-medium">
                           {String.fromCharCode(65 + index)}
                         </span>
                         <CorrectAnswerControl
@@ -799,7 +814,7 @@ function QuestionModal({
                         }
                         className="cursor-pointer text-[#6c778b] transition hover:text-[#ef4444]"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-6 w-6" />
                       </button>
                     </div>
                     <RichTextFrame
@@ -813,7 +828,9 @@ function QuestionModal({
                         }))
                       }
                       placeholder=""
-                      minHeight={88}
+                      minHeight={132}
+                      showUnderline={false}
+                      compact
                     />
                   </div>
                 ))}
@@ -841,19 +858,19 @@ function QuestionModal({
           </div>
         </div>
 
-        <div className="mt-4 flex shrink-0 flex-wrap items-center justify-end gap-3 border-t border-[#eef1f5] pt-4">
+        <div className="mt-5 flex shrink-0 flex-wrap items-center justify-end gap-4 border-t border-[#eef1f5] pt-5">
           <Button
             type="button"
             variant="outline"
             onClick={onSave}
-            className="h-[36px] min-w-[120px] rounded-[12px] border border-[#7a5df8] bg-white px-8 text-[14px] font-semibold text-[#694af7] ring-0 hover:bg-[#f7f4ff]"
+            className="min-w-[132px] rounded-[12px] border border-[#7a5df8] bg-white px-8 py-2.5 text-[14px] font-semibold text-[#694af7] ring-0 hover:bg-[#f7f4ff]"
           >
             Save
           </Button>
           <Button
             type="button"
             onClick={onSaveAndAddMore}
-            className={`${purpleButton} h-[36px] min-w-[160px] px-8 text-[14px] font-semibold`}
+            className={`${purpleButton} min-w-[172px] px-8 py-2.5 text-[14px] font-semibold`}
           >
             Save & Add More
           </Button>
