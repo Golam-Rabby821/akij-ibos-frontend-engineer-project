@@ -75,7 +75,7 @@ export function PanelShell({
               onClick={() => setMenuOpen((value) => !value)}
               className="flex cursor-pointer items-center gap-3 rounded-[10px] px-2 py-1 text-left"
             >
-              <BadgeIcon size={40} className="h-10 w-10" />
+              <BadgeIcon />
               <div className="hidden leading-tight sm:block">
                 <p className="text-[15px] font-semibold text-[#435168]">{session.name}</p>
                 <p className="mt-1 text-[12px] text-[#7f8ca3]">{referenceText}</p>

@@ -38,7 +38,7 @@ export function Modal({
         overlayClassName,
       )}
     >
-      <Card padding="md" className={cn("w-full max-w-4xl", cardClassName)}>
+      <Card className={cn("w-full max-w-4xl", cardClassName)}>
         {hasHeader ? (
           <>
             <div className="flex items-start justify-between gap-4">

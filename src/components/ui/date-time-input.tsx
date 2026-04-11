@@ -211,7 +211,7 @@ export function DateTimeInput({
         tabIndex={-1}
         aria-hidden="true"
       >
-        <ClockIcon size={16} className="h-4 w-4" />
+        <ClockIcon className="h-6 w-6" />
       </button>
 
       {open ? (

@@ -400,7 +400,7 @@ function BasicInfoSection({
             onClick={() => setMode("edit")}
             className="inline-flex items-center gap-2 text-[14px] font-medium text-[#6847f8]"
           >
-            <EditIcon size={16} className="h-4 w-4" />
+            <EditIcon className="h-6 w-6" />
             Edit
           </button>
         </div>
@@ -587,7 +587,7 @@ function QuestionSection({
                 <div key={`${question.id}-${option}`} className="flex items-center justify-between gap-4 rounded-[6px] bg-[#f4f6fa] px-4 py-2.5 text-[12px] text-[#4b5569]">
                   <span>{String.fromCharCode(65 + optionIndex)}. {stripHtml(option)}</span>
                   {question.correctAnswers.includes(option) ? (
-                    <GreenCheckIcon className="h-4 w-4" />
+                    <GreenCheckIcon />
                   ) : null}
                 </div>
               ))

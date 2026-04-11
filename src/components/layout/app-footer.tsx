@@ -29,11 +29,11 @@ export function AppFooter({
         <div className="flex flex-col items-start gap-3 text-white md:flex-row md:items-center md:gap-4">
           <span className="text-[16px] font-medium leading-[150%]">Helpline</span>
           <div className="flex items-center gap-2">
-            {showIcons ? <CallIcon size={24} className="h-6 w-6" /> : null}
+            {showIcons ? <CallIcon /> : null}
             <span className="text-[16px] font-normal leading-[150%]">+88 011020202505</span>
           </div>
           <div className="flex items-center gap-2">
-            {showIcons ? <MailIcon size={24} className="h-6 w-6" /> : null}
+            {showIcons ? <MailIcon /> : null}
             <span className="text-[16px] font-normal leading-[150%]">support@akij.work</span>
           </div>
         </div>

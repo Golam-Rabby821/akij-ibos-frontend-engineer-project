@@ -8,6 +8,8 @@ type ImageIconProps = {
   decorative?: boolean;
 };
 
+type StandardIconProps = Omit<ImageIconProps, "size">;
+
 function SvgAssetIcon({
   src,
   alt,
@@ -37,6 +39,27 @@ function SvgAssetIcon({
   );
 }
 
+function StandardSvgIcon({
+  src,
+  alt,
+  className,
+  decorative = true,
+}: StandardIconProps & {
+  src: string;
+  alt: string;
+}) {
+  return (
+    <Image
+      src={src}
+      alt={decorative ? "" : alt}
+      aria-hidden={decorative}
+      width={24}
+      height={24}
+      className={cn("h-6 w-6 shrink-0", className)}
+    />
+  );
+}
+
 function CheckCircle({
   className,
   color,
@@ -54,40 +77,32 @@ function CheckCircle({
   );
 }
 
-export function BadgeIcon(props: ImageIconProps) {
-  return <SvgAssetIcon src="/icons/badge icon.svg" alt="Profile badge" width={40} height={40} {...props} />;
+export function BadgeIcon(props: StandardIconProps) {
+  return <StandardSvgIcon src="/icons/badge icon.svg" alt="Profile badge" {...props} />;
 }
 
-export function BulletIcon(props: ImageIconProps) {
-  return <SvgAssetIcon src="/icons/bullet icon.svg" alt="Bullet list" width={20} height={20} {...props} />;
+export function BulletIcon(props: StandardIconProps) {
+  return <StandardSvgIcon src="/icons/bullet icon.svg" alt="Bullet list" {...props} />;
 }
 
-export function CallIcon(props: ImageIconProps) {
-  return <SvgAssetIcon src="/icons/call.svg" alt="Phone" width={24} height={24} {...props} />;
+export function CallIcon(props: StandardIconProps) {
+  return <StandardSvgIcon src="/icons/call.svg" alt="Phone" {...props} />;
 }
 
-export function CancelCircleIcon(props: ImageIconProps) {
-  return (
-    <SvgAssetIcon
-      src="/icons/cancel-circle-half-dot.svg"
-      alt="Negative marking"
-      width={24}
-      height={24}
-      {...props}
-    />
-  );
+export function CancelCircleIcon(props: StandardIconProps) {
+  return <StandardSvgIcon src="/icons/cancel-circle-half-dot.svg" alt="Negative marking" {...props} />;
 }
 
 export function BlueCheckIcon({ className, ...props }: SVGProps<SVGSVGElement>) {
-  return <CheckCircle className={className} color="#6633FF" {...props} />;
+  return <CheckCircle className={cn("h-6 w-6", className)} color="#6633FF" {...props} />;
 }
 
 export function GreenCheckIcon({ className, ...props }: SVGProps<SVGSVGElement>) {
-  return <CheckCircle className={className} color="#22C55E" {...props} />;
+  return <CheckCircle className={cn("h-6 w-6", className)} color="#22C55E" {...props} />;
 }
 
-export function ClockIcon(props: ImageIconProps) {
-  return <SvgAssetIcon src="/icons/clock-01.svg" alt="Clock" width={20} height={20} {...props} />;
+export function ClockIcon(props: StandardIconProps) {
+  return <StandardSvgIcon src="/icons/clock-01.svg" alt="Clock" {...props} />;
 }
 
 export function TestCompletedIcon(props: ImageIconProps) {
@@ -103,8 +118,8 @@ export function TestCompletedIcon(props: ImageIconProps) {
   );
 }
 
-export function EditIcon(props: ImageIconProps) {
-  return <SvgAssetIcon src="/icons/edit.svg" alt="Edit" width={20} height={20} {...props} />;
+export function EditIcon(props: StandardIconProps) {
+  return <StandardSvgIcon src="/icons/edit.svg" alt="Edit" {...props} />;
 }
 
 export function EmptyStateIcon(props: ImageIconProps) {
@@ -120,16 +135,16 @@ export function EmptyStateIcon(props: ImageIconProps) {
   );
 }
 
-export function FileIcon(props: ImageIconProps) {
-  return <SvgAssetIcon src="/icons/file-02.svg" alt="File" width={20} height={20} {...props} />;
+export function FileIcon(props: StandardIconProps) {
+  return <StandardSvgIcon src="/icons/file-02.svg" alt="File" {...props} />;
 }
 
-export function MailIcon(props: ImageIconProps) {
-  return <SvgAssetIcon src="/icons/mail-01.svg" alt="Mail" width={24} height={24} {...props} />;
+export function MailIcon(props: StandardIconProps) {
+  return <StandardSvgIcon src="/icons/mail-01.svg" alt="Mail" {...props} />;
 }
 
-export function SearchIcon(props: ImageIconProps) {
-  return <SvgAssetIcon src="/icons/ai-search-02.svg" alt="Search" width={20} height={20} {...props} />;
+export function SearchIcon(props: StandardIconProps) {
+  return <StandardSvgIcon src="/icons/ai-search-02.svg" alt="Search" {...props} />;
 }
 
 export function TestTimeoutIcon(props: ImageIconProps) {
@@ -145,10 +160,10 @@ export function TestTimeoutIcon(props: ImageIconProps) {
   );
 }
 
-export function TimelineIcon(props: ImageIconProps) {
-  return <SvgAssetIcon src="/icons/timeline.svg" alt="Timeline" width={24} height={24} {...props} />;
+export function TimelineIcon(props: StandardIconProps) {
+  return <StandardSvgIcon src="/icons/timeline.svg" alt="Timeline" {...props} />;
 }
 
-export function UserGroupIcon(props: ImageIconProps) {
-  return <SvgAssetIcon src="/icons/user-group.svg" alt="Users" width={24} height={24} {...props} />;
+export function UserGroupIcon(props: StandardIconProps) {
+  return <StandardSvgIcon src="/icons/user-group.svg" alt="Users" {...props} />;
 }

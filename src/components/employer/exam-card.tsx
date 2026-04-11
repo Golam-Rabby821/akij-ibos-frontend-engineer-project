@@ -43,17 +43,17 @@ export function EmployerExamCardItem({
 
       <div className="mt-6 flex flex-wrap items-center gap-x-9 gap-y-3">
         <MetaItem
-          icon={<UserGroupIcon size={16} className="h-4 w-4" />}
+          icon={<UserGroupIcon className="h-6 w-6" />}
           label="Candidates"
           value={formatMetaValue(exam.totalCandidates)}
         />
         <MetaItem
-          icon={<FileIcon size={16} className="h-4 w-4" />}
+          icon={<FileIcon className="h-6 w-6" />}
           label="Question Set"
           value={formatMetaValue(exam.questionSetCount)}
         />
         <MetaItem
-          icon={<TimelineIcon size={16} className="h-4 w-4" />}
+          icon={<TimelineIcon className="h-6 w-6" />}
           label="Exam Slots"
           value={formatMetaValue(exam.totalSlots)}
         />

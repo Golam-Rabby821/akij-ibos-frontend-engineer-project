@@ -92,7 +92,7 @@ export default function CandidateDashboardPage() {
               type="button"
               className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#f6f1ff] text-[#7a54fb]"
             >
-                <SearchIcon size={16} className="h-4 w-4" />
+                <SearchIcon className="h-6 w-6" />
             </button>
           </div>
         </div>
@@ -131,17 +131,17 @@ export default function CandidateDashboardPage() {
 
                   <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
                     <DashboardMeta
-                      icon={<ClockIcon size={16} className="h-4 w-4" />}
+                      icon={<ClockIcon className="h-6 w-6" />}
                       label="Duration"
                       value={`${exam.durationMinutes} min`}
                     />
                     <DashboardMeta
-                      icon={<FileIcon size={16} className="h-4 w-4" />}
+                      icon={<FileIcon className="h-6 w-6" />}
                       label="Question"
                       value={`${exam.questions.length}`}
                     />
                     <DashboardMeta
-                      icon={<CancelCircleIcon size={16} className="h-4 w-4" />}
+                      icon={<CancelCircleIcon className="h-6 w-6" />}
                       label="Negative Marking"
                       value={exam.negativeMarking ? "-0.25/wrong" : "0.00/wrong"}
                     />
