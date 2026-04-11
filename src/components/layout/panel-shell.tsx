@@ -2,8 +2,9 @@
 
 import { useState, type ReactNode } from "react";
 import { ChevronDown, LogOut } from "lucide-react";
+import { AppFooter } from "@/components/layout/app-footer";
 import { AkijLogo } from "@/components/layout/akij-logo";
-import { BadgeIcon, CallIcon, MailIcon } from "@/components/ui/figma-icon";
+import { BadgeIcon } from "@/components/ui/figma-icon";
 import type { UserSession } from "@/types/assessment";
 import { cn } from "@/lib/utils";
 
@@ -125,32 +126,10 @@ export function PanelShell({
       >
         {children}
       </main>
-
-      <footer className="bg-[#1d143b] text-white">
-        <div
-          className={cn(
-            "mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-4 py-6 md:flex-row md:items-center md:justify-between md:px-16 md:py-0",
-            footerInnerClassName,
-          )}
-        >
-          <div className="flex flex-col items-start gap-3 text-[14px] text-white md:flex-row md:items-center md:gap-4">
-            <span className="text-[20px] font-normal leading-[130%]">Powered by</span>
-            <AkijLogo variant="dark" />
-          </div>
-
-          <div className="flex flex-col items-start gap-3 text-[14px] text-white md:flex-row md:items-center md:gap-4">
-            <span className="text-[16px] font-medium leading-[150%]">Helpline</span>
-            <div className="flex items-center gap-2">
-              {showFooterIcons ? <CallIcon size={24} className="h-6 w-6" /> : null}
-              <span className="text-[16px] font-normal leading-[150%]">+88 011020202505</span>
-            </div>
-            <div className="flex items-center gap-2">
-              {showFooterIcons ? <MailIcon size={24} className="h-6 w-6" /> : null}
-              <span className="text-[16px] font-normal leading-[150%]">support@akij.work</span>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <AppFooter
+        showIcons={showFooterIcons}
+        innerClassName={footerInnerClassName}
+      />
     </div>
   );
 }

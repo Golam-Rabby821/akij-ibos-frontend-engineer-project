@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { AkijLogo } from "@/components/layout/akij-logo";
-import { CallIcon, MailIcon } from "@/components/ui/figma-icon";
+import { AppFooter } from "@/components/layout/app-footer";
 import { cn } from "@/lib/utils";
 
 interface AuthShellProps {
@@ -38,27 +38,7 @@ export function AuthShell({
       >
         {children}
       </main>
-
-      <footer className="bg-[var(--background-blue)] text-white">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-5 py-6 md:h-[80px] md:flex-row md:items-center md:justify-between md:px-20 md:py-0">
-          <div className="flex flex-col items-start gap-3 text-[14px] md:flex-row md:items-center md:gap-4">
-            <span>Powered by</span>
-            <AkijLogo variant="dark" />
-          </div>
-
-          <div className="flex flex-col items-start gap-3 text-[14px] md:flex-row md:items-center md:gap-8">
-            <span>Helpline</span>
-            <div className="flex items-center gap-3">
-              {showFooterIcons ? <CallIcon size={20} className="h-5 w-5" /> : null}
-              <span>+88 011020202505</span>
-            </div>
-            <div className="flex items-center gap-3">
-              {showFooterIcons ? <MailIcon size={20} className="h-5 w-5" /> : null}
-              <span>support@akij.work</span>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <AppFooter showIcons={showFooterIcons} />
     </div>
   );
 }
